@@ -32,6 +32,11 @@ def main():
                 return
         screen.fill("black")
         updatable.update(dt)
+        for asteroid in asteroids:
+            if asteroid.collision(player):
+                print("Game over!")
+                pygame.quit()
+                return
         for d in drawable:
             d.draw(screen)
         pygame.display.flip()
